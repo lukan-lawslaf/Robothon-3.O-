@@ -5,7 +5,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.6-3178C6?style=flat&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-5.4-646CFF?style=flat&logo=vite&logoColor=white)](https://vitejs.dev/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-38B2AC?style=flat&logo=tailwind-css&logoColor=white)](https://tailwindcss.com/)
-[![Supabase](https://img.shields.io/badge/Supabase-Ready-3ECF8E?style=flat&logo=supabase&logoColor=white)](https://supabase.com/)
 [![License](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 
 An enterprise-grade, real-time competition management and scoring platform purpose-built for robotics hackathons, boat-building challenges, and live arena tech events. 
@@ -26,15 +25,6 @@ The platform seamlessly combines **physical milestone verification**, a **Kahoot
 - [System Architecture](#-system-architecture)
 - [Tech Stack](#-tech-stack)
 - [Repository Structure](#-repository-structure)
-- [Getting Started](#-getting-started)
-  - [Prerequisites](#prerequisites)
-  - [Installation](#installation)
-  - [Running Backend](#running-backend)
-  - [Running Frontend](#running-frontend)
-- [Configuration & Dual Backend Modes](#-configuration--dual-backend-modes)
-- [Demo Credentials](#-demo-credentials)
-- [API Reference](#-api-reference)
-- [Testing & Quality Assurance](#-testing--quality-assurance)
 
 ---
 
@@ -192,137 +182,6 @@ robothon-1/
     ├── package.json
     └── vite.config.ts
 ```
-
----
-
-## ⚡ Getting Started
-
-### Prerequisites
-- **Node.js**: `v20.0.0` or higher ([Download Node.js](https://nodejs.org/))
-- **npm**: `v9.0.0` or higher
-
-### Installation
-
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ShubhamBhrdwj/website-quiz-integration.git
-   cd website-quiz-integration
-   ```
-
-2. Install backend dependencies:
-   ```bash
-   cd backend
-   npm install
-   ```
-
-3. Install frontend dependencies:
-   ```bash
-   cd ../frontend
-   npm install
-   cd ..
-   ```
-
----
-
-### Running Backend
-
-From the `backend` directory:
-```bash
-cd backend
-npm run dev
-```
-> The API server will start on **`http://localhost:8787`**.
-
----
-
-### Running Frontend
-
-From the `frontend` directory:
-```bash
-cd frontend
-npm run dev
-```
-> The web application will launch on **`http://localhost:3000`** (or `5173`).
-
----
-
-## ⚙️ Configuration & Dual Backend Modes
-
-The backend supports two operation modes configured via `backend/.env`:
-
-```env
-# backend/.env
-
-# Option 1: Zero-Config Local Mode (Recommended for local testing & development)
-DATA_BACKEND=local
-PORT=8787
-
-# Option 2: Cloud Supabase Mode (For multi-server or cloud deployments)
-# DATA_BACKEND=supabase
-# PORT=8787
-# SUPABASE_URL=https://YOUR_PROJECT.supabase.co
-# SUPABASE_PUBLISHABLE_KEY=your-publishable-key
-# SUPABASE_SECRET_KEY=your-server-secret-key
-```
-
-- In **`local` mode**, the server stores state in atomic, recoverable JSON files under `backend/data/quiz-state.json`.
-- In **`supabase` mode**, accounts, teams, and attempts are persisted to your PostgreSQL tables.
-
----
-
-## 🔑 Demo Credentials
-
-The system comes pre-seeded with accounts for testing across all role levels:
-
-| Role | ID / Login | Email | Password | Access Level |
-| :--- | :--- | :--- | :--- | :--- |
-| **Super Admin** | `superadmin` | `superadmin@robothon.live` | `9T9@U#@n_jS9w0v@Yk` | Full System Access, Stage Presenter, CSV Roster |
-| **Checkpoint Marshal 1** | `admin1` | `admin1@robothon.live` | `Atu@T8-Nuw6Di-_gz8` | Checkpoint Verification, Bonuses, Deductions |
-| **Checkpoint Marshal 2** | `admin2` | `admin2@robothon.live` | `lp#h7U8a9_Hj6XsH##` | Checkpoint Verification, Bonuses, Deductions |
-| **Checkpoint Marshal 3** | `admin3` | `admin3@robothon.live` | `RTD2hL1KY*apjm@-V4` | Checkpoint Verification, Bonuses, Deductions |
-| **Team Leaders** | Auto-generated | From CSV Roster | Set during CSV upload | Participant Dashboard, Live Terminal |
-
-> **Organizing Committee (OC) Clearance PIN**: `849261` (Required once to unlock the Admin Login Portal).
-
----
-
-## 📡 API Reference
-
-### Core Endpoints
-
-| Method | Endpoint | Description | Role Required |
-| :--- | :--- | :--- | :--- |
-| `GET` | `/api/health` | Healthcheck and server state | Public |
-| `GET` | `/api/leaderboard` | Live ranked leaderboard list | Public |
-| `GET` | `/api/platform` | Full platform snapshot (teams, checkpoints, tickets) | Authenticated |
-| `POST` | `/api/platform/checkpoints/request` | Apply for physical milestone review | Participant |
-| `POST` | `/api/admin/checkpoints/verify` | Approve or reject a checkpoint ticket | Admin / Super Admin |
-| `POST` | `/api/admin/minigames/points` | Award bonus points to a team | Admin / Super Admin |
-| `POST` | `/api/admin/minigames/deduct` | Lower/deduct points with optional reason | Admin / Super Admin |
-| `POST` | `/api/admin/marks/remove` | Remove an accidental mark from team activity log | Admin / Super Admin |
-| `GET` | `/api/quizzes` | List available quizzes | Public |
-| `POST` | `/api/quizzes/:id/start` | Start quiz round *(from Presenter View only)* | Super Admin |
-| `POST` | `/api/quizzes/:id/join` | Join quiz round as team leader | Team Leader |
-| `POST` | `/api/quizzes/:id/answer` | Record option response | Team Leader |
-| `POST` | `/api/admin/registrations/roster` | Upload & sync CSV team roster | Super Admin |
-
----
-
-## 🧪 Testing & Quality Assurance
-
-Both backend and frontend are covered with automated testing and build validation:
-
-```bash
-# 1. Run all backend unit tests (39 quiz tests + platform tests)
-cd backend
-npm test
-
-# 2. Run TypeScript compilation and frontend production bundle validation
-cd ../frontend
-npm run build
-```
-
----
 
 ## 📄 License
 
